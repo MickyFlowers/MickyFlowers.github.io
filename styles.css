@@ -209,6 +209,23 @@ h3 a:focus-visible {
   float: left;
 }
 
+.publication.no-thumbnail .project-description {
+  width: 100%;
+  float: none;
+}
+
+.pdf-actions {
+  margin-top: 0.4em;
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 720px;
+  margin-top: 1em;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+}
+
 .publication {
   margin-bottom: 0.5em;
 }
@@ -295,6 +312,10 @@ h3 a:focus-visible {
   .role {
     grid-template-columns: 1fr;
     gap: 0.15em;
+  }
+
+  .pdf-frame {
+    height: 560px;
   }
 }
 

@@ -1,0 +1,130 @@
+{
+  "sections": [
+    {
+      "id": "projects",
+      "label": "Projects",
+      "items": [
+        {
+          "id": "assembly-policy",
+          "title": "High-Precision Assembly Policy Learning under Uncertainty",
+          "date": "DDCLS 2026 Finalist",
+          "meta": "Yuxi Chen, Zhejiang University",
+          "description": "A multimodal imitation learning system for uncertain peg-in-hole assembly, reaching 95% insertion success on a UR5 platform.",
+          "image": "assets/thumb-assembly.png",
+          "imageAlt": "Assembly policy learning preview"
+        },
+        {
+          "id": "visual-servoing",
+          "title": "Diffusion-Based Visual Servoing",
+          "date": "Research project, 2024-2025",
+          "meta": "Yuxi Chen, Zhejiang University",
+          "description": "An adaptive visual servoing pipeline that compensates camera and tool errors with diffusion-generated references and neural control.",
+          "image": "assets/thumb-servo.png",
+          "imageAlt": "Visual servoing preview"
+        },
+        {
+          "id": "vla-data",
+          "title": "Human-to-Robot VLA Data Pipeline",
+          "date": "Internship research, 2025-2026",
+          "meta": "Yuxi Chen",
+          "description": "A pipeline for converting egocentric human demonstrations into robot-ready trajectories for VLA pretraining and evaluation.",
+          "image": "assets/thumb-vla-data.png",
+          "imageAlt": "VLA data pipeline preview"
+        },
+        {
+          "id": "hello-world-arm",
+          "title": "Hello World Robotic Arm System",
+          "date": "RoboMaster, 2022-2023",
+          "meta": "Yuxi Chen, Zhejiang University Hello World Team",
+          "description": "A six-axis robotic arm system using ROS Control, motion planning, PID control, and competition-oriented embedded development.",
+          "image": "assets/thumb-arm.png",
+          "imageAlt": "Robotic arm system preview"
+        },
+        {
+          "id": "wujian-vla-intern",
+          "title": "VLA Algorithm Intern, Wujian Silicon Technology",
+          "date": "2026",
+          "meta": "Yuxi Chen",
+          "description": "Converted egocentric human videos into robot-ready trajectories for large-scale VLA pretraining data.",
+          "image": "assets/thumb-vla-data.png",
+          "imageAlt": "VLA internship preview"
+        },
+        {
+          "id": "seed-robotics-intern",
+          "title": "Robotics Algorithm Intern, Seed Robotics, ByteDance",
+          "date": "2025",
+          "meta": "Yuxi Chen",
+          "description": "Worked on human-data pipelines, hand-pose estimation, and navigation systems for VLA robot training.",
+          "image": "assets/thumb-vla-data.png",
+          "imageAlt": "Robotics algorithm internship preview"
+        },
+        {
+          "id": "humanoid-center-intern",
+          "title": "Robot Manipulation Algorithm Intern, Zhejiang Humanoid Robot Innovation Center",
+          "date": "2024",
+          "meta": "Yuxi Chen",
+          "description": "Designed dexterous-hand grasp planning methods for 6D pose estimation and real-world manipulation tasks.",
+          "image": "assets/thumb-assembly.png",
+          "imageAlt": "Dexterous manipulation preview"
+        },
+        {
+          "id": "zju-master",
+          "title": "M.S., Control Science and Engineering, Zhejiang University",
+          "date": "2023-2026",
+          "meta": "Yuxi Chen",
+          "description": "Research in embodied intelligence, VLA models, imitation learning, and sim-to-real robot manipulation.",
+          "image": "assets/thumb-servo.png",
+          "imageAlt": "Zhejiang University research preview"
+        }
+      ]
+    },
+    {
+      "id": "awards",
+      "label": "Awards",
+      "items": [
+        {
+          "id": "ddcls-finalist",
+          "title": "DDCLS 2026 Finalist",
+          "date": "2026",
+          "meta": "Yuxi Chen",
+          "description": "Recognized for high-precision assembly policy learning under grasping uncertainty."
+        },
+        {
+          "id": "outstanding-graduate-student",
+          "title": "Outstanding Graduate Student, Zhejiang University",
+          "date": "2024",
+          "meta": "Yuxi Chen",
+          "description": "University-level recognition for academic and research performance."
+        },
+        {
+          "id": "outstanding-student-cadre",
+          "title": "Outstanding Graduate Student Cadre, Zhejiang University",
+          "date": "2024",
+          "meta": "Yuxi Chen",
+          "description": "University-level recognition for student service and leadership."
+        },
+        {
+          "id": "robomaster-first-prize",
+          "title": "First Prize, RoboMaster University League Super Confrontation",
+          "date": "2023",
+          "meta": "Yuxi Chen, Zhejiang University Hello World Team",
+          "description": "National first prize with Zhejiang University's Hello World team."
+        },
+        {
+          "id": "academic-scholarship",
+          "title": "Second-Class Academic Scholarship, Zhejiang University",
+          "date": "2023",
+          "meta": "Yuxi Chen",
+          "description": "Academic scholarship awarded during undergraduate study."
+        }
+      ]
+    },
+    {
+      "id": "cv",
+      "label": "CV",
+      "title": "Curriculum Vitae",
+      "description": "A preview of my latest CV.",
+      "pdf": "assets/cv.pdf"
+    }
+  ]
+}
