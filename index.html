@@ -5,170 +5,183 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Yuxi Chen is a robotics and embodied AI researcher focused on VLA models, imitation learning, visual servoing, and robot manipulation."
+      content="Yuxi Chen is a robotics researcher at Zhejiang University working on VLA models, imitation learning, visual servoing, and robot manipulation."
     />
-    <meta name="theme-color" content="#f8fafc" />
-    <meta property="og:title" content="Yuxi Chen | Robotics & Embodied AI" />
+    <meta name="author" content="Yuxi Chen" />
+    <meta property="og:title" content="Yuxi Chen" />
     <meta
       property="og:description"
-      content="Robotics researcher at Zhejiang University working on VLA models, dexterous manipulation, and sim-to-real robot learning."
+      content="Robotics and embodied AI research: VLA models, robot manipulation, imitation learning, and sim-to-real systems."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="assets/profile.jpg" />
-    <title>Yuxi Chen | Robotics & Embodied AI</title>
+    <title>Yuxi Chen</title>
     <link rel="preload" href="assets/profile.jpg" as="image" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20260510-qiayuan" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="Yuxi Chen home">Yuxi Chen</a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 id="hero-title">Yuxi Chen</h1>
-          <p class="eyebrow">Robotics / Embodied AI / VLA</p>
-          <p class="hero-lede">
-            Master's student at Zhejiang University working on robot learning systems that connect vision, language, and action.
+    <main id="main">
+      <section id="intro" aria-labelledby="name">
+        <div id="intro-text">
+          <h1 id="name">Yuxi Chen</h1>
+          <p>
+            I am a master's student in Control Science and Engineering at
+            <a href="https://www.zju.edu.cn/english/" target="_blank" rel="noreferrer">Zhejiang University</a>,
+            advised by Prof. Rong Xiong.
           </p>
-          <div class="hero-actions" aria-label="Contact links">
+          <p>
+            My work focuses on embodied intelligence, vision-language-action models, imitation learning,
+            and sim-to-real robot manipulation.
+          </p>
+          <p>
+            Previously, I worked on VLA data pipelines, dexterous manipulation, and robotic arm systems at
+            Seed Robotics, Wujian Silicon Technology, and Zhejiang Humanoid Robot Innovation Center.
+          </p>
+          <p class="links">
             <a href="mailto:cyx010402@gmail.com">Email</a>
-            <a href="https://github.com/MickyFlowers" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://github.com/MickyFlowers" target="_blank" rel="noreferrer">Github</a>
+          </p>
+        </div>
+        <div id="intro-image">
+          <img src="assets/profile.jpg" alt="Portrait of Yuxi Chen" />
+        </div>
+      </section>
+
+      <div id="filters" class="button-group" aria-label="Content filters">
+        <button class="button is-checked" data-filter="highlight">Highlights</button>
+        <button class="button" data-filter="research">Research</button>
+        <button class="button" data-filter="software">Software</button>
+        <button class="button" data-filter="experience">Experience</button>
+      </div>
+
+      <section class="grid" aria-live="polite">
+        <div class="list-item highlight previews">
+          <img src="assets/thumb-assembly.png" alt="Assembly policy learning preview" />
+          <img src="assets/thumb-servo.png" alt="Visual servoing preview" />
+          <img src="assets/thumb-vla-data.png" alt="VLA data pipeline preview" />
+        </div>
+
+        <div class="list-item highlight">
+          <a href="#assembly">High-Precision Assembly Policy Learning</a> was selected as a DDCLS 2026 finalist.
+        </div>
+        <div class="list-item highlight">
+          Built human-data processing pipelines for VLA robot training across egocentric videos, hand pose, and robot trajectories.
+        </div>
+        <div class="list-item highlight">
+          Led electrical-control and software development for a six-axis robotic arm in Zhejiang University's Hello World team.
+        </div>
+
+        <article class="list-item research publication" id="assembly">
+          <a class="thumbnail" href="#assembly" aria-label="Assembly policy learning">
+            <img src="assets/thumb-assembly.png" alt="" />
+          </a>
+          <div class="project-description">
+            <h3><a href="#assembly">High-Precision Assembly Policy Learning under Uncertainty</a></h3>
+            <p>
+              <b>Yuxi Chen</b>, Zhejiang University<br />
+              <i>DDCLS 2026 Finalist</i><br />
+              A multimodal imitation learning system for uncertain peg-in-hole assembly, reaching 95% insertion success on a UR5 platform.
+            </p>
           </div>
-        </div>
+        </article>
 
-        <div class="portrait-wrap">
-          <img src="assets/profile.jpg" alt="Portrait of Yuxi Chen" class="portrait" />
-        </div>
-      </section>
-
-      <section class="section intro-section" aria-labelledby="intro-title">
-        <div>
-          <p class="section-kicker">About</p>
-          <h2 id="intro-title">Robotics researcher working at the model-to-robot boundary.</h2>
-        </div>
-        <p>
-          I am a master's student in Control Science and Engineering at Zhejiang University, advised by Prof. Rong Xiong.
-          My work centers on embodied intelligence, vision-language-action models, and sim-to-real robot manipulation.
-        </p>
-      </section>
-
-      <section class="section" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <p class="section-kicker">Selected Work</p>
-          <h2 id="work-title">Research and projects</h2>
-        </div>
-        <div class="work-list">
-          <article class="work-card">
-            <span class="card-meta">Zhejiang University / 2025</span>
-            <h3>High-Precision Assembly Policy Learning</h3>
+        <article class="list-item research publication" id="visual-servoing">
+          <a class="thumbnail" href="#visual-servoing" aria-label="Diffusion-based visual servoing">
+            <img src="assets/thumb-servo.png" alt="" />
+          </a>
+          <div class="project-description">
+            <h3><a href="#visual-servoing">Diffusion-Based Visual Servoing</a></h3>
             <p>
-              Built a multimodal imitation learning system for uncertain peg-in-hole assembly, reaching a 95% insertion success rate on a UR5 platform.
+              <b>Yuxi Chen</b>, Zhejiang University<br />
+              <i>Research project, 2024-2025</i><br />
+              An adaptive visual servoing pipeline that compensates camera and tool errors with diffusion-generated references and neural control.
             </p>
-          </article>
-          <article class="work-card">
-            <span class="card-meta">Zhejiang University / 2024-2025</span>
-            <h3>Diffusion-Based Visual Servoing</h3>
-            <p>
-              Developed an adaptive visual servoing pipeline for camera and tool errors, using diffusion-generated references and neural control.
-            </p>
-          </article>
-          <article class="work-card">
-            <span class="card-meta">RoboMaster / 2022-2023</span>
-            <h3>Hello World Robotic Arm</h3>
-            <p>
-              Led electrical-control development for a six-axis robotic arm with ROS Control, motion planning, and competition-ready manipulation.
-            </p>
-          </article>
-        </div>
-      </section>
+          </div>
+        </article>
 
-      <section class="section split-section" id="experience" aria-labelledby="experience-title">
-        <div class="section-heading sticky-heading">
-          <p class="section-kicker">Experience</p>
-          <h2 id="experience-title">Recent roles</h2>
+        <article class="list-item research publication" id="vla-data">
+          <a class="thumbnail" href="#vla-data" aria-label="VLA data pipeline">
+            <img src="assets/thumb-vla-data.png" alt="" />
+          </a>
+          <div class="project-description">
+            <h3><a href="#vla-data">Human-to-Robot VLA Data Pipeline</a></h3>
+            <p>
+              <b>Yuxi Chen</b><br />
+              <i>Internship research, 2025-2026</i><br />
+              A pipeline for converting egocentric human demonstrations into robot-ready trajectories for VLA pretraining and evaluation.
+            </p>
+          </div>
+        </article>
+
+        <article class="list-item research publication" id="robotic-arm">
+          <a class="thumbnail" href="#robotic-arm" aria-label="Robotic arm system">
+            <img src="assets/thumb-arm.png" alt="" />
+          </a>
+          <div class="project-description">
+            <h3><a href="#robotic-arm">Hello World Robotic Arm System</a></h3>
+            <p>
+              <b>Yuxi Chen</b>, Zhejiang University Hello World Team<br />
+              <i>RoboMaster, 2022-2023</i><br />
+              A six-axis robotic arm system using ROS Control, motion planning, PID control, and competition-oriented embedded development.
+            </p>
+          </div>
+        </article>
+
+        <div class="list-item software description">
+          I maintain and study robotics codebases around VLA models, visual servoing, manipulation, and simulation.
         </div>
-        <div class="timeline" aria-label="Professional experience">
-          <article class="timeline-item">
-            <span class="timeline-date">Feb 2026 - May 2026</span>
-            <h3>VLA Algorithm Intern / Wujian Silicon Technology</h3>
+        <div class="list-item software">
+          <a href="https://github.com/MickyFlowers/lingbot-vla" target="_blank" rel="noreferrer">lingbot-vla</a>
+          - VLA model experiments and robot action learning.
+        </div>
+        <div class="list-item software">
+          <a href="https://github.com/MickyFlowers/visual_servo" target="_blank" rel="noreferrer">visual_servo</a>
+          - Visual servoing experiments for robot manipulation.
+        </div>
+        <div class="list-item software">
+          <a href="https://github.com/MickyFlowers/Manipulator" target="_blank" rel="noreferrer">Manipulator</a>
+          - Robotic arm control, planning, and simulation utilities.
+        </div>
+        <div class="list-item software">
+          <a href="https://github.com/MickyFlowers/ddpm_visual_servo_2d" target="_blank" rel="noreferrer">ddpm_visual_servo_2d</a>
+          - Diffusion-model experiments for visual servoing.
+        </div>
+
+        <article class="list-item experience role">
+          <p class="date">2026</p>
+          <div>
+            <h3>VLA Algorithm Intern, Wujian Silicon Technology</h3>
             <p>Converted egocentric human videos into robot-ready trajectories for large-scale VLA pretraining data.</p>
-          </article>
-          <article class="timeline-item">
-            <span class="timeline-date">Feb 2025 - Sep 2025</span>
-            <h3>Robotics Algorithm Intern / Seed Robotics, ByteDance</h3>
+          </div>
+        </article>
+        <article class="list-item experience role">
+          <p class="date">2025</p>
+          <div>
+            <h3>Robotics Algorithm Intern, Seed Robotics, ByteDance</h3>
             <p>Worked on human-data pipelines, hand-pose estimation, and navigation systems for VLA robot training.</p>
-          </article>
-          <article class="timeline-item">
-            <span class="timeline-date">Feb 2024 - Feb 2025</span>
-            <h3>Robot Manipulation Algorithm Intern / Zhejiang Humanoid Robot Innovation Center</h3>
+          </div>
+        </article>
+        <article class="list-item experience role">
+          <p class="date">2024</p>
+          <div>
+            <h3>Robot Manipulation Algorithm Intern, Zhejiang Humanoid Robot Innovation Center</h3>
             <p>Designed dexterous-hand grasp planning methods for 6D pose estimation and real-world manipulation tasks.</p>
-          </article>
-        </div>
+          </div>
+        </article>
+        <article class="list-item experience role">
+          <p class="date">2023</p>
+          <div>
+            <h3>M.S., Control Science and Engineering, Zhejiang University</h3>
+            <p>Research in embodied intelligence, VLA models, imitation learning, and sim-to-real robot manipulation.</p>
+          </div>
+        </article>
       </section>
 
-      <section class="section split-section" id="education" aria-labelledby="education-title">
-        <div class="section-heading sticky-heading">
-          <p class="section-kicker">Education</p>
-          <h2 id="education-title">Zhejiang University</h2>
-        </div>
-        <div class="education-list">
-          <article class="education-item">
-            <span class="timeline-date">2023 - 2026</span>
-            <h3>M.S., Control Science and Engineering</h3>
-            <p>Research in embodied intelligence, VLA models, and imitation learning.</p>
-          </article>
-          <article class="education-item">
-            <span class="timeline-date">2019 - 2023</span>
-            <h3>B.Eng., Automation</h3>
-            <p>Graduated with a 3.93/4.0 GPA and university-level honors.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section skills-section" aria-labelledby="skills-title">
-        <div class="section-heading">
-          <p class="section-kicker">Toolkit</p>
-          <h2 id="skills-title">Core skills</h2>
-        </div>
-        <ul class="skill-tags" aria-label="Skills">
-          <li>VLA Models</li>
-          <li>Diffusion Policy</li>
-          <li>Imitation Learning</li>
-          <li>PyTorch</li>
-          <li>JAX</li>
-          <li>ROS1 / ROS2</li>
-          <li>MoveIt</li>
-          <li>Navigation2</li>
-          <li>Isaac Sim</li>
-          <li>Genesis</li>
-          <li>PyBullet</li>
-          <li>C++</li>
-        </ul>
-      </section>
-
-      <section class="contact-section" id="contact" aria-labelledby="contact-title">
-        <p class="section-kicker">Contact</p>
-        <h2 id="contact-title">Open to robotics research and engineering collaboration.</h2>
-        <div class="contact-actions">
-          <a href="mailto:cyx010402@gmail.com">cyx010402@gmail.com</a>
-          <a href="https://github.com/MickyFlowers" target="_blank" rel="noreferrer">github.com/MickyFlowers</a>
-        </div>
-      </section>
+      <footer id="footer">
+        Built as a lightweight academic homepage. Inspired by the Jon Barron / Andy Zeng website style.
+      </footer>
     </main>
 
-    <footer class="site-footer">
-      <span>Copyright <span id="year">2026</span> Yuxi Chen</span>
-      <a href="#top">Back to top</a>
-    </footer>
-
-    <script src="script.js"></script>
+    <script src="script.js?v=20260510-qiayuan"></script>
   </body>
 </html>
