@@ -136,6 +136,51 @@ function createCvSection(section) {
   return article;
 }
 
+function createCatSection(section) {
+  const article = document.createElement("article");
+  article.className = `list-item publication no-thumbnail ${section.id}`;
+
+  const description = document.createElement("div");
+  description.className = "project-description";
+
+  const title = document.createElement("h3");
+  title.textContent = section.title;
+
+  const intro = document.createElement("p");
+  intro.textContent = section.description;
+
+  const facts = document.createElement("dl");
+  facts.className = "cat-facts";
+  section.facts.forEach((fact) => {
+    const term = document.createElement("dt");
+    term.textContent = fact.label;
+    const detail = document.createElement("dd");
+    detail.textContent = fact.value;
+    facts.append(term, detail);
+  });
+
+  const gallery = document.createElement("div");
+  gallery.className = "cat-gallery";
+  section.photos.forEach((photo) => {
+    const figure = document.createElement("figure");
+    figure.className = "cat-photo";
+
+    const image = document.createElement("img");
+    image.src = photo.image;
+    image.alt = photo.alt;
+
+    const caption = document.createElement("figcaption");
+    caption.textContent = photo.caption;
+
+    figure.append(image, caption);
+    gallery.append(figure);
+  });
+
+  description.append(title, intro, facts, gallery);
+  article.append(description);
+  return article;
+}
+
 function showCategory(category) {
   const buttons = Array.from(filters.querySelectorAll("[data-filter]"));
   const availableCategories = buttons.map((button) => button.dataset.filter);
@@ -165,6 +210,11 @@ function renderSection(section, index) {
     return;
   }
 
+  if (section.photos) {
+    grid.append(createCatSection(section));
+    return;
+  }
+
   section.items.forEach((item) => {
     grid.append(createItem(section.id, item));
   });
@@ -183,12 +233,13 @@ function renderSite(profile, sections) {
 }
 
 Promise.all([
-  fetch("data/profile.json?v=20260510-split").then((response) => response.json()),
-  fetch("data/projects.json?v=20260510-split").then((response) => response.json()),
-  fetch("data/awards.json?v=20260510-split").then((response) => response.json()),
-  fetch("data/cv.json?v=20260510-split").then((response) => response.json()),
+  fetch("data/profile.json?v=20260510-cat").then((response) => response.json()),
+  fetch("data/projects.json?v=20260510-cat").then((response) => response.json()),
+  fetch("data/awards.json?v=20260510-cat").then((response) => response.json()),
+  fetch("data/cats.json?v=20260510-cat").then((response) => response.json()),
+  fetch("data/cv.json?v=20260510-cat").then((response) => response.json()),
 ])
-  .then(([profile, projects, awards, cv]) => renderSite(profile, [projects, awards, cv]))
+  .then(([profile, projects, awards, cats, cv]) => renderSite(profile, [projects, awards, cats, cv]))
   .catch(() => {
     grid.textContent = "Unable to load site content.";
   });

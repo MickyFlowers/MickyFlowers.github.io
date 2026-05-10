@@ -1,0 +1,40 @@
+{
+  "id": "cats",
+  "label": "Cat",
+  "title": "Wawa",
+  "description": "Wawa is my black-golden Siberian Forest cat. She has been spayed and lives like a small, fluffy supervisor at home.",
+  "facts": [
+    {
+      "label": "Name",
+      "value": "Wawa (蛙蛙)"
+    },
+    {
+      "label": "Breed",
+      "value": "Black-golden Siberian Forest cat"
+    },
+    {
+      "label": "Status",
+      "value": "Spayed"
+    },
+    {
+      "label": "Personality",
+      "value": "Picky, curious, and very expressive"
+    },
+    {
+      "label": "Food",
+      "value": "She avoids staple canned food and prefers cat strips, treats, and freeze-dried snacks."
+    }
+  ],
+  "photos": [
+    {
+      "image": "assets/cat-wawa-1.jpg",
+      "alt": "Wawa standing on a cat shelf",
+      "caption": "Recent portrait on her cat shelf."
+    },
+    {
+      "image": "assets/cat-wawa-2.jpg",
+      "alt": "Wawa looking sleepy on a blanket",
+      "caption": "A sleepy close-up with maximum fluff."
+    }
+  ]
+}
