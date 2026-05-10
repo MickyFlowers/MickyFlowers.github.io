@@ -1,0 +1,41 @@
+{
+  "id": "awards",
+  "label": "Awards",
+  "items": [
+    {
+      "id": "ddcls-finalist",
+      "title": "DDCLS 2026 Finalist",
+      "date": "2026",
+      "meta": "Yuxi Chen",
+      "description": "Recognized for high-precision assembly policy learning under grasping uncertainty."
+    },
+    {
+      "id": "outstanding-graduate-student",
+      "title": "Outstanding Graduate Student, Zhejiang University",
+      "date": "2024",
+      "meta": "Yuxi Chen",
+      "description": "University-level recognition for academic and research performance."
+    },
+    {
+      "id": "outstanding-student-cadre",
+      "title": "Outstanding Graduate Student Cadre, Zhejiang University",
+      "date": "2024",
+      "meta": "Yuxi Chen",
+      "description": "University-level recognition for student service and leadership."
+    },
+    {
+      "id": "robomaster-first-prize",
+      "title": "First Prize, RoboMaster University League Super Confrontation",
+      "date": "2023",
+      "meta": "Yuxi Chen, Zhejiang University Hello World Team",
+      "description": "National first prize with Zhejiang University's Hello World team."
+    },
+    {
+      "id": "academic-scholarship",
+      "title": "Second-Class Academic Scholarship, Zhejiang University",
+      "date": "2023",
+      "meta": "Yuxi Chen",
+      "description": "Academic scholarship awarded during undergraduate study."
+    }
+  ]
+}

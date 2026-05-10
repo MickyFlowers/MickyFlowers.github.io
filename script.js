@@ -1,3 +1,5 @@
+const introText = document.querySelector("#intro-text");
+const introImage = document.querySelector("#intro-image");
 const filters = document.querySelector("#filters");
 const grid = document.querySelector(".grid");
 
@@ -10,6 +12,37 @@ function createLink(label, url) {
     link.rel = "noreferrer";
   }
   return link;
+}
+
+function createParagraph(text) {
+  const paragraph = document.createElement("p");
+  paragraph.textContent = text;
+  return paragraph;
+}
+
+function renderProfile(profile) {
+  document.title = profile.name;
+
+  const heading = document.createElement("h1");
+  heading.id = "name";
+  heading.textContent = profile.name;
+  introText.append(heading);
+
+  profile.paragraphs.forEach((paragraph) => {
+    introText.append(createParagraph(paragraph));
+  });
+
+  const links = document.createElement("p");
+  links.className = "links";
+  profile.links.forEach((entry) => {
+    links.append(createLink(entry.label, entry.url));
+  });
+  introText.append(links);
+
+  const image = document.createElement("img");
+  image.src = profile.image;
+  image.alt = profile.imageAlt;
+  introImage.append(image);
 }
 
 function createItem(sectionId, item) {
@@ -40,9 +73,7 @@ function createItem(sectionId, item) {
 
   const meta = document.createElement("p");
   if (item.meta) {
-    const metaText = document.createElement("span");
-    metaText.textContent = item.meta;
-    meta.append(metaText, document.createElement("br"));
+    meta.append(item.meta, document.createElement("br"));
   }
   if (item.date) {
     const date = document.createElement("i");
@@ -66,7 +97,7 @@ function createItem(sectionId, item) {
   return article;
 }
 
-function createPdfPreview(section) {
+function createCvSection(section) {
   const article = document.createElement("article");
   article.className = `list-item publication no-thumbnail ${section.id}`;
 
@@ -80,15 +111,27 @@ function createPdfPreview(section) {
   summary.textContent = section.description || "";
 
   const actions = document.createElement("p");
-  actions.className = "pdf-actions";
+  actions.className = "cv-actions";
   actions.append(createLink("Open PDF", section.pdf), " / ", createLink("Download", section.pdf));
 
-  const frame = document.createElement("iframe");
-  frame.className = "pdf-frame";
-  frame.src = section.pdf;
-  frame.title = section.title || "CV preview";
+  const pages = document.createElement("div");
+  pages.className = "cv-pages";
+  section.pages.forEach((page, index) => {
+    const figure = document.createElement("figure");
+    figure.className = "cv-page";
 
-  description.append(title, summary, actions, frame);
+    const image = document.createElement("img");
+    image.src = page.image;
+    image.alt = page.alt || `CV page ${index + 1}`;
+
+    const caption = document.createElement("figcaption");
+    caption.textContent = `Page ${index + 1}`;
+
+    figure.append(image, caption);
+    pages.append(figure);
+  });
+
+  description.append(title, summary, actions, pages);
   article.append(description);
   return article;
 }
@@ -109,33 +152,43 @@ function showCategory(category) {
   window.localStorage.setItem("homepage-filter", activeCategory);
 }
 
-function renderSite(data) {
+function renderSection(section, index) {
+  const button = document.createElement("button");
+  button.className = `button${index === 0 ? " is-checked" : ""}`;
+  button.dataset.filter = section.id;
+  button.textContent = section.label;
+  button.addEventListener("click", () => showCategory(section.id));
+  filters.append(button);
+
+  if (section.pages) {
+    grid.append(createCvSection(section));
+    return;
+  }
+
+  section.items.forEach((item) => {
+    grid.append(createItem(section.id, item));
+  });
+}
+
+function renderSite(profile, sections) {
+  introText.replaceChildren();
+  introImage.replaceChildren();
   filters.replaceChildren();
   grid.replaceChildren();
 
-  data.sections.forEach((section, index) => {
-    const button = document.createElement("button");
-    button.className = `button${index === 0 ? " is-checked" : ""}`;
-    button.dataset.filter = section.id;
-    button.textContent = section.label;
-    button.addEventListener("click", () => showCategory(section.id));
-    filters.append(button);
-
-    if (section.pdf) {
-      grid.append(createPdfPreview(section));
-    } else {
-      section.items.forEach((item) => {
-        grid.append(createItem(section.id, item));
-      });
-    }
-  });
-
-  showCategory(window.localStorage.getItem("homepage-filter") || data.sections[0].id);
+  renderProfile(profile);
+  sections.forEach(renderSection);
+  const requestedSection = new URLSearchParams(window.location.search).get("section");
+  showCategory(requestedSection || window.localStorage.getItem("homepage-filter") || sections[0].id);
 }
 
-fetch("data/site.json?v=20260510-data")
-  .then((response) => response.json())
-  .then(renderSite)
+Promise.all([
+  fetch("data/profile.json?v=20260510-split").then((response) => response.json()),
+  fetch("data/projects.json?v=20260510-split").then((response) => response.json()),
+  fetch("data/awards.json?v=20260510-split").then((response) => response.json()),
+  fetch("data/cv.json?v=20260510-split").then((response) => response.json()),
+])
+  .then(([profile, projects, awards, cv]) => renderSite(profile, [projects, awards, cv]))
   .catch(() => {
     grid.textContent = "Unable to load site content.";
   });

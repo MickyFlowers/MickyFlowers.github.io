@@ -1,0 +1,17 @@
+{
+  "id": "cv",
+  "label": "CV",
+  "title": "Curriculum Vitae",
+  "description": "A full-page image rendering of my latest CV, with the original PDF available below.",
+  "pdf": "assets/cv.pdf",
+  "pages": [
+    {
+      "image": "assets/cv-page-1.png",
+      "alt": "CV page 1"
+    },
+    {
+      "image": "assets/cv-page-2.png",
+      "alt": "CV page 2"
+    }
+  ]
+}

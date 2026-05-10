@@ -1,0 +1,20 @@
+{
+  "name": "Yuxi Chen",
+  "image": "assets/profile.jpg",
+  "imageAlt": "Portrait of Yuxi Chen",
+  "paragraphs": [
+    "I am a master's student in Control Science and Engineering at Zhejiang University, advised by Prof. Rong Xiong.",
+    "My work focuses on embodied intelligence, vision-language-action models, imitation learning, and sim-to-real robot manipulation.",
+    "Previously, I worked on VLA data pipelines, dexterous manipulation, and robotic arm systems at Seed Robotics, Wujian Silicon Technology, and Zhejiang Humanoid Robot Innovation Center."
+  ],
+  "links": [
+    {
+      "label": "Email",
+      "url": "mailto:cyx010402@gmail.com"
+    },
+    {
+      "label": "Github",
+      "url": "https://github.com/MickyFlowers"
+    }
+  ]
+}
