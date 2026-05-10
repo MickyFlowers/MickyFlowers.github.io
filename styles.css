@@ -214,8 +214,7 @@ h3 a:focus-visible {
 }
 
 .publication p,
-.role p,
-.software.description {
+.role p {
   color: var(--muted);
 }
 
