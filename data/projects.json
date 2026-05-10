@@ -3,76 +3,73 @@
   "label": "Projects",
   "items": [
     {
-      "id": "assembly-policy",
-      "title": "High-Precision Assembly Policy Learning under Uncertainty",
-      "date": "DDCLS 2026 Finalist",
+      "id": "ego_data_pipeline",
+      "title": "Web-scale Ego-centric Data Pipeline for Embodied AI",
+      "date": "2026.02-2026.05 Internship at Simple Silicon, Hangzhou, China",
+      "description": "Built an egocentric human-to-robot data pipeline that converts large-scale first-person manipulation videos into robot-ready trajectories and simulated robot-operation videos for VLA pretraining.",
+      "image": "assets/ego_data_pipeline.gif"
+    },
+    {
+      "id": "ddcls_best_paper_award",
+      "title": "HIL-VFD: Vision-Force Imitation Learning for High-Precision Insertion",
+      "meta": "Yuxi Chen et al., Zhejiang University",
+      "date": "DDCLS 2026 Best Paper Award",
+      "description": "Built a vision-force imitation learning system for high-precision peg-in-hole assembly under grasping uncertainty, achieving a 95% success rate on a real UR5 platform.",
+      "image": "assets/peg-in-hole.gif"
+    },
+    {
+      "id": "image-generation-visual-servoing",
+      "title": "Image-Generation-Based Visual Servoing",
       "meta": "Yuxi Chen, Zhejiang University",
-      "description": "A multimodal imitation learning system for uncertain peg-in-hole assembly, reaching 95% insertion success on a UR5 platform.",
-      "image": "assets/thumb-assembly.png",
-      "imageAlt": "Assembly policy learning preview"
+      "date": "2024.05 - 2025.02 Research Project",
+      "description": "Built an adaptive visual servoing system that uses diffusion-generated reference images to compensate tool-grasping errors and a neural controller to improve robustness to weak texture objects.",
+      "image": "assets/tavs.png",
+      "imageAlt": "Image-generation-based visual servoing preview"
     },
     {
-      "id": "visual-servoing",
-      "title": "Diffusion-Based Visual Servoing",
-      "date": "Research project, 2024-2025",
-      "meta": "Yuxi Chen, Zhejiang University",
-      "description": "An adaptive visual servoing pipeline that compensates camera and tool errors with diffusion-generated references and neural control.",
-      "image": "assets/thumb-servo.png",
-      "imageAlt": "Visual servoing preview"
+      "id": "gr3-human-data",
+      "title": "Egocentric Human Data for Few-Shot OOD Transfer on Pick-Place-Anything (PPA)",
+      "meta": "Seed Robotics, ByteDance",
+      "date": "2025.02 - 2025.09 Robotics Algorithm Internship",
+      "description": "On the Pick-Place-Anything (PPA) pick-and-place tasks, evaluated few-shot transfer and generalization to out-of-distribution objects using egocentric human demonstration data.",
+      "image": "assets/gr3-human-data.gif",
+      "imageAlt": "PPA few-shot transfer with egocentric human data preview"
     },
     {
-      "id": "vla-data",
-      "title": "Human-to-Robot VLA Data Pipeline",
-      "date": "Internship research, 2025-2026",
-      "meta": "Yuxi Chen",
-      "description": "A pipeline for converting egocentric human demonstrations into robot-ready trajectories for VLA pretraining and evaluation.",
-      "image": "assets/thumb-vla-data.png",
-      "imageAlt": "VLA data pipeline preview"
+      "id": "hand_pose_estimation",
+      "title": "Human Hand Pose Estimation from stereo images",
+      "meta": "Seed Robotics, ByteDance",
+      "date": "2025.02 - 2025.09 Robotics Algorithm Internship",
+      "description": "Designed a stereo hand pose estimation method that recovers hand keypoints from stereo image pairs, surpassing PICO on offline data",
+      "image": "assets/hand_pose_estimation.png",
+      "imageAlt": "Hand pose estimation for human-robot interaction preview"
     },
     {
-      "id": "hello-world-arm",
-      "title": "Hello World Robotic Arm System",
-      "date": "RoboMaster, 2022-2023",
-      "meta": "Yuxi Chen, Zhejiang University Hello World Team",
-      "description": "A six-axis robotic arm system using ROS Control, motion planning, PID control, and competition-oriented embedded development.",
-      "image": "assets/thumb-arm.png",
-      "imageAlt": "Robotic arm system preview"
+      "id": "3d_navigation",
+      "title": "3D LiDAR Navigation System for Bytemini Robots",
+      "meta": "Seed Robotics, ByteDance",
+      "date": "2025.02 - 2025.09 Robotics Algorithm Internship",
+      "description": "Built an autonomous navigation stack using 3D LiDAR, FAST-LIO localization and mapping, and Nav2 planning for indoor target-point navigation and dynamic obstacle avoidance.",
+      "image": "assets/3d_nav.png",
+      "imageAlt": "3D LiDAR navigation system for Bytemini robots preview"
     },
     {
-      "id": "wujian-vla-intern",
-      "title": "VLA Algorithm Intern, Wujian Silicon Technology",
-      "date": "2026",
-      "meta": "Yuxi Chen",
-      "description": "Converted egocentric human videos into robot-ready trajectories for large-scale VLA pretraining data.",
-      "image": "assets/thumb-vla-data.png",
-      "imageAlt": "VLA internship preview"
+      "id": "humanoid-dexterous-grasping",
+      "title": "Dexterous Grasp Planning for Humanoid Robot Manipulation",
+      "meta": "Zhejiang Humanoid Robot Innovation Center",
+      "date": "2024.02 - 2025.02 Robot Manipulation Algorithm Internship",
+      "description": "Built a dexterous-hand grasp planning pipeline that optimizes grasp poses from reconstructed object geometry and deploys them with 6D pose estimation and arm motion planning for real-world manipulation.",
+      "image": "assets/zrc.png",
+      "imageAlt": "Dexterous grasp planning for humanoid robot manipulation preview"
     },
     {
-      "id": "seed-robotics-intern",
-      "title": "Robotics Algorithm Intern, Seed Robotics, ByteDance",
-      "date": "2025",
-      "meta": "Yuxi Chen",
-      "description": "Worked on human-data pipelines, hand-pose estimation, and navigation systems for VLA robot training.",
-      "image": "assets/thumb-vla-data.png",
-      "imageAlt": "Robotics algorithm internship preview"
-    },
-    {
-      "id": "humanoid-center-intern",
-      "title": "Robot Manipulation Algorithm Intern, Zhejiang Humanoid Robot Innovation Center",
-      "date": "2024",
-      "meta": "Yuxi Chen",
-      "description": "Designed dexterous-hand grasp planning methods for 6D pose estimation and real-world manipulation tasks.",
-      "image": "assets/thumb-assembly.png",
-      "imageAlt": "Dexterous manipulation preview"
-    },
-    {
-      "id": "zju-master",
-      "title": "M.S., Control Science and Engineering, Zhejiang University",
-      "date": "2023-2026",
-      "meta": "Yuxi Chen",
-      "description": "Research in embodied intelligence, VLA models, imitation learning, and sim-to-real robot manipulation.",
-      "image": "assets/thumb-servo.png",
-      "imageAlt": "Zhejiang University research preview"
+      "id": "robomaster-manipulator",
+      "title": "Six-Axis Manipulator System for RoboMaster",
+      "meta": "Zhejiang University Hello World Team",
+      "date": "2022.11 - 2023.08 RoboMaster Project",
+      "description": "Led electrical control and project management for a six-axis robotic arm system with ROS Control, motion planning, high-precision position control, and compliant interaction.",
+      "image": "assets/manipulator_rm.png",
+      "imageAlt": "RoboMaster six-axis manipulator system preview"
     }
   ]
 }

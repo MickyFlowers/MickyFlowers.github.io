@@ -4,38 +4,33 @@
   "items": [
     {
       "id": "ddcls-finalist",
-      "title": "DDCLS 2026 Finalist",
-      "date": "2026",
-      "meta": "Yuxi Chen",
-      "description": "Recognized for high-precision assembly policy learning under grasping uncertainty."
-    },
-    {
-      "id": "outstanding-graduate-student",
-      "title": "Outstanding Graduate Student, Zhejiang University",
-      "date": "2024",
-      "meta": "Yuxi Chen",
-      "description": "University-level recognition for academic and research performance."
+      "title": "Best Student Paper Award",
+      "meta": "DDCLS 2026",
+      "description": "For HIL-VFD: Vision-Force Imitation Learning for High-Precision Insertion."
     },
     {
       "id": "outstanding-student-cadre",
-      "title": "Outstanding Graduate Student Cadre, Zhejiang University",
-      "date": "2024",
-      "meta": "Yuxi Chen",
-      "description": "University-level recognition for student service and leadership."
+      "title": "Zhejiang University Outstanding Graduate Student Cadre",
+      "meta": "Zhejiang University · 2024",
+      "description": "University-level honor for student service and leadership."
     },
     {
       "id": "robomaster-first-prize",
-      "title": "First Prize, RoboMaster University League Super Confrontation",
-      "date": "2023",
-      "meta": "Yuxi Chen, Zhejiang University Hello World Team",
-      "description": "National first prize with Zhejiang University's Hello World team."
+      "title": "National First Prize",
+      "meta": "RoboMaster University League Super Confrontation · 2022-2023",
+      "description": "Zhejiang University Hello World Team."
     },
     {
       "id": "academic-scholarship",
-      "title": "Second-Class Academic Scholarship, Zhejiang University",
-      "date": "2023",
-      "meta": "Yuxi Chen",
+      "title": "Zhejiang University Second-Class Academic Scholarship",
+      "meta": "Zhejiang University · 2019-2022",
       "description": "Academic scholarship awarded during undergraduate study."
+    },
+    {
+      "id": "outstanding-league-member",
+      "title": "Zhejiang University Outstanding League Member",
+      "meta": "Zhejiang University · 2019",
+      "description": "University-level honor awarded during undergraduate study."
     }
   ]
 }

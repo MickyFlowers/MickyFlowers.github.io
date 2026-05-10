@@ -30,6 +30,7 @@ jobs:
 
       - name: Prepare static site
         run: |
+          node scripts/generate-cat-gallery.mjs
           mkdir -p _site
           cp index.html styles.css script.js .nojekyll _site/
           cp -R assets _site/assets

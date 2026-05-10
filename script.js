@@ -3,6 +3,10 @@ const introImage = document.querySelector("#intro-image");
 const filters = document.querySelector("#filters");
 const grid = document.querySelector(".grid");
 
+function fetchJson(path) {
+  return fetch(`${path}?v=${Date.now()}`, { cache: "no-store" }).then((response) => response.json());
+}
+
 function createLink(label, url) {
   const link = document.createElement("a");
   link.textContent = label;
@@ -14,9 +18,53 @@ function createLink(label, url) {
   return link;
 }
 
-function createParagraph(text) {
+function appendLinkedText(parent, text, links = []) {
+  const value = text || "";
+  const entries = Array.isArray(links)
+    ? links.filter((entry) => entry && entry.text && entry.url)
+    : [];
+
+  if (entries.length === 0) {
+    parent.append(value);
+    return;
+  }
+
+  let cursor = 0;
+  while (cursor < value.length) {
+    let nextMatch = null;
+
+    entries.forEach((entry) => {
+      const index = value.indexOf(entry.text, cursor);
+      if (index === -1) {
+        return;
+      }
+
+      if (
+        !nextMatch ||
+        index < nextMatch.index ||
+        (index === nextMatch.index && entry.text.length > nextMatch.entry.text.length)
+      ) {
+        nextMatch = { entry, index };
+      }
+    });
+
+    if (!nextMatch) {
+      parent.append(value.slice(cursor));
+      break;
+    }
+
+    if (nextMatch.index > cursor) {
+      parent.append(value.slice(cursor, nextMatch.index));
+    }
+
+    parent.append(createLink(nextMatch.entry.text, nextMatch.entry.url));
+    cursor = nextMatch.index + nextMatch.entry.text.length;
+  }
+}
+
+function createParagraph(text, links) {
   const paragraph = document.createElement("p");
-  paragraph.textContent = text;
+  appendLinkedText(paragraph, text, links);
   return paragraph;
 }
 
@@ -29,7 +77,7 @@ function renderProfile(profile) {
   introText.append(heading);
 
   profile.paragraphs.forEach((paragraph) => {
-    introText.append(createParagraph(paragraph));
+    introText.append(createParagraph(paragraph, profile.paragraphLinks));
   });
 
   const links = document.createElement("p");
@@ -71,67 +119,90 @@ function createItem(sectionId, item) {
   const title = document.createElement("h3");
   title.append(createLink(item.title, item.url || `#${item.id}`));
 
-  const meta = document.createElement("p");
   if (item.meta) {
-    meta.append(item.meta, document.createElement("br"));
+    const meta = document.createElement("p");
+    meta.className = "project-meta";
+    appendLinkedText(meta, item.meta, item.metaLinks);
+    description.append(meta);
   }
+
   if (item.date) {
-    const date = document.createElement("i");
+    const date = document.createElement("p");
+    date.className = "project-date";
     date.textContent = item.date;
-    meta.append(date, document.createElement("br"));
+    description.append(date);
   }
-  meta.append(item.description);
+
+  if (item.description) {
+    const summary = document.createElement("p");
+    summary.className = "project-summary";
+    appendLinkedText(summary, item.description, item.descriptionLinks);
+    description.append(summary);
+  }
 
   if (item.links && item.links.length > 0) {
-    meta.append(document.createElement("br"));
+    const links = document.createElement("p");
+    links.className = "project-links";
     item.links.forEach((entry, index) => {
       if (index > 0) {
-        meta.append(" / ");
+        links.append(" / ");
       }
-      meta.append(createLink(entry.label, entry.url));
+      links.append(createLink(entry.label, entry.url));
     });
+    description.append(links);
   }
 
-  description.append(title, meta);
+  description.prepend(title);
   article.append(description);
   return article;
 }
 
-function createCvSection(section) {
+function createCompactListSection(section) {
   const article = document.createElement("article");
   article.className = `list-item publication no-thumbnail ${section.id}`;
 
   const description = document.createElement("div");
   description.className = "project-description";
 
-  const title = document.createElement("h3");
-  title.textContent = section.title || section.label;
+  const wrapper = document.createElement("div");
+  wrapper.className = "experience-list";
 
-  const summary = document.createElement("p");
-  summary.textContent = section.description || "";
+  section.groups.forEach((group) => {
+    const groupElement = document.createElement("section");
+    groupElement.className = "experience-group";
 
-  const actions = document.createElement("p");
-  actions.className = "cv-actions";
-  actions.append(createLink("Open PDF", section.pdf), " / ", createLink("Download", section.pdf));
+    const groupTitle = document.createElement("h3");
+    groupTitle.textContent = group.title;
+    groupElement.append(groupTitle);
 
-  const pages = document.createElement("div");
-  pages.className = "cv-pages";
-  section.pages.forEach((page, index) => {
-    const figure = document.createElement("figure");
-    figure.className = "cv-page";
+    group.items.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "experience-row";
 
-    const image = document.createElement("img");
-    image.src = page.image;
-    image.alt = page.alt || `CV page ${index + 1}`;
+      const date = document.createElement("p");
+      date.className = "experience-date";
+      date.textContent = item.date;
 
-    const caption = document.createElement("figcaption");
-    caption.textContent = `Page ${index + 1}`;
+      const detail = document.createElement("div");
+      detail.className = "experience-detail";
 
-    figure.append(image, caption);
-    pages.append(figure);
+      const title = document.createElement("p");
+      title.className = "experience-title";
+      title.textContent = item.title;
+
+      const meta = document.createElement("p");
+      meta.className = "experience-meta";
+      meta.textContent = item.meta;
+
+      detail.append(title, meta);
+      row.append(date, detail);
+      groupElement.append(row);
+    });
+
+    wrapper.append(groupElement);
   });
 
-  description.append(title, summary, actions, pages);
+  description.append(wrapper);
   article.append(description);
   return article;
 }
@@ -149,34 +220,61 @@ function createCatSection(section) {
   const intro = document.createElement("p");
   intro.textContent = section.description;
 
-  const facts = document.createElement("dl");
-  facts.className = "cat-facts";
-  section.facts.forEach((fact) => {
-    const term = document.createElement("dt");
-    term.textContent = fact.label;
-    const detail = document.createElement("dd");
-    detail.textContent = fact.value;
-    facts.append(term, detail);
-  });
-
   const gallery = document.createElement("div");
   gallery.className = "cat-gallery";
-  section.photos.forEach((photo) => {
+  const pagination = document.createElement("div");
+  pagination.className = "cat-pagination";
+
+  const photos = section.photos || [];
+  const pageSize = section.photoPageSize || 6;
+  const pageCount = Math.max(1, Math.ceil(photos.length / pageSize));
+
+  function renderPage(pageIndex) {
+    const start = pageIndex * pageSize;
+    const pagePhotos = photos.slice(start, start + pageSize);
+    gallery.replaceChildren();
+
+    pagePhotos.forEach((photo) => {
+      const figure = document.createElement("figure");
+      figure.className = "cat-photo";
+
+      const image = document.createElement("img");
+      image.src = photo.image;
+      image.alt = photo.alt;
+
+      figure.append(image);
+      gallery.append(figure);
+    });
+
+    pagination.querySelectorAll("button").forEach((button, index) => {
+      button.classList.toggle("is-checked", index === pageIndex);
+    });
+  }
+
+  for (let index = 0; index < pageCount; index += 1) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = String(index + 1);
+    button.addEventListener("click", () => renderPage(index));
+    pagination.append(button);
+  }
+
+  if (photos.length === 0) {
     const figure = document.createElement("figure");
     figure.className = "cat-photo";
-
-    const image = document.createElement("img");
-    image.src = photo.image;
-    image.alt = photo.alt;
-
     const caption = document.createElement("figcaption");
-    caption.textContent = photo.caption;
-
-    figure.append(image, caption);
+    caption.textContent = "Add photos to assets/cats, then regenerate data/cat-photos.json.";
+    figure.append(caption);
     gallery.append(figure);
-  });
+  } else {
+    renderPage(0);
+  }
 
-  description.append(title, intro, facts, gallery);
+  description.append(title, intro);
+  if (photos.length > 0) {
+    description.append(pagination);
+  }
+  description.append(gallery);
   article.append(description);
   return article;
 }
@@ -205,13 +303,13 @@ function renderSection(section, index) {
   button.addEventListener("click", () => showCategory(section.id));
   filters.append(button);
 
-  if (section.pages) {
-    grid.append(createCvSection(section));
+  if (section.photos) {
+    grid.append(createCatSection(section));
     return;
   }
 
-  if (section.photos) {
-    grid.append(createCatSection(section));
+  if (section.layout === "compact-list") {
+    grid.append(createCompactListSection(section));
     return;
   }
 
@@ -233,13 +331,25 @@ function renderSite(profile, sections) {
 }
 
 Promise.all([
-  fetch("data/profile.json?v=20260510-cat").then((response) => response.json()),
-  fetch("data/projects.json?v=20260510-cat").then((response) => response.json()),
-  fetch("data/awards.json?v=20260510-cat").then((response) => response.json()),
-  fetch("data/cats.json?v=20260510-cat").then((response) => response.json()),
-  fetch("data/cv.json?v=20260510-cat").then((response) => response.json()),
+  fetchJson("data/profile.json"),
+  fetchJson("data/experience.json"),
+  fetchJson("data/projects.json"),
+  fetchJson("data/awards.json"),
+  fetchJson("data/cats.json"),
+  fetchJson("data/cat-photos.json"),
 ])
-  .then(([profile, projects, awards, cats, cv]) => renderSite(profile, [projects, awards, cats, cv]))
+  .then(([profile, experience, projects, awards, cats, catPhotos]) => {
+    renderSite(profile, [
+      experience,
+      projects,
+      awards,
+      {
+        ...cats,
+        photoPageSize: cats.photoPageSize || catPhotos.pageSize,
+        photos: catPhotos.photos
+      }
+    ]);
+  })
   .catch(() => {
     grid.textContent = "Unable to load site content.";
   });

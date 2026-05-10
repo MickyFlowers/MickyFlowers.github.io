@@ -14,7 +14,9 @@ section,
 article,
 footer,
 main,
-button {
+button,
+figure,
+figcaption {
   margin: 0;
   padding: 0;
   border: 0;
@@ -26,7 +28,9 @@ button {
 article,
 footer,
 main,
-section {
+section,
+figure,
+figcaption {
   display: block;
 }
 
@@ -78,7 +82,7 @@ h1 {
 
 h3 {
   font-size: 1em;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 h3 a {
@@ -207,54 +211,119 @@ h3 a:focus-visible {
 .project-description {
   width: 72%;
   float: left;
+  min-width: 0;
+}
+
+.publication h3 {
+  max-width: 42em;
+  font-size: 1.02em;
+  font-weight: 500;
+  line-height: 1.38;
+  margin-bottom: 0.16em;
+}
+
+.publication h3 a {
+  color: var(--ink);
+}
+
+.publication.awards {
+  margin-top: 0.65em;
+  padding-bottom: 0.95em;
+  margin-bottom: 0.95em;
+}
+
+.publication.awards h3 {
+  font-size: 1.08em;
+  margin-bottom: 0.08em;
+}
+
+.publication.awards .project-meta {
+  color: #6f7a89;
+  font-size: 0.95em;
+}
+
+.publication.awards .project-summary {
+  color: #8b95a3;
+  font-size: 0.94em;
+  margin-top: 0.18em;
+}
+
+.project-meta,
+.project-date,
+.project-summary,
+.project-links {
+  max-width: 48em;
+  overflow-wrap: break-word;
+}
+
+.project-meta {
+  color: #7f8997;
+  line-height: 1.42;
+  margin-top: 0.08em;
+}
+
+.project-date {
+  color: #8d96a4;
+  font-size: 0.95em;
+  font-style: italic;
+  line-height: 1.42;
+  margin-top: 0.1em;
+}
+
+.project-summary {
+  color: #626d7c;
+  line-height: 1.5;
+  margin-top: 0.34em;
+}
+
+.project-links {
+  font-size: 0.95em;
+  line-height: 1.5;
+  margin-top: 0.28em;
+}
+
+.experience-list {
+  display: grid;
+  gap: 1.15em;
+  max-width: 46em;
+}
+
+.experience-group h3 {
+  color: var(--ink);
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 0.38em;
+}
+
+.experience-row {
+  display: grid;
+  grid-template-columns: 9.6em minmax(0, 1fr);
+  gap: 1em;
+  padding: 0.24em 0;
+}
+
+.experience-date {
+  color: #8d96a4;
+  font-size: 0.92em;
+  line-height: 1.38;
+}
+
+.experience-title {
+  color: var(--ink);
+  line-height: 1.38;
+}
+
+.experience-meta {
+  color: #7f8997;
+  font-size: 0.95em;
+  line-height: 1.38;
+  margin-top: 0.08em;
 }
 
 .publication.no-thumbnail .project-description {
   width: 100%;
   float: none;
-}
-
-.cv-actions {
-  margin-top: 0.4em;
-}
-
-.cv-pages {
-  display: grid;
-  gap: 1.4em;
-  margin-top: 1em;
-}
-
-.cv-page {
-  background: #f7f8fa;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 12px;
-}
-
-.cv-page img {
-  width: 100%;
-  border-radius: 3px;
-  background: #fff;
-  box-shadow: 0 10px 30px rgba(21, 12, 33, 0.08);
-}
-
-.cv-page figcaption {
-  color: var(--muted);
-  font-size: 0.88em;
-  line-height: 1.8;
-  text-align: center;
-}
-
-.cat-facts {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 0.25em 1em;
-  margin-top: 0.9em;
-  color: var(--muted);
-}
-
-.cat-facts dt {
-  color: var(--ink);
 }
 
 .cat-gallery {
@@ -277,13 +346,39 @@ h3 a:focus-visible {
   line-height: 1.8;
 }
 
-.publication {
-  margin-bottom: 0.5em;
+.cat-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin-top: 1em;
 }
 
-.publication p,
-.role p {
+.cat-pagination button {
+  min-width: 2em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: #fff;
   color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.8;
+}
+
+.cat-pagination button:hover,
+.cat-pagination button:focus-visible,
+.cat-pagination button.is-checked {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.publication {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.2em;
+  padding-bottom: 1.2em;
+}
+
+.publication:last-child {
+  border-bottom: 0;
 }
 
 .role {
@@ -365,11 +460,11 @@ h3 a:focus-visible {
     gap: 0.15em;
   }
 
-  .cv-page {
-    padding: 8px;
+  .experience-row {
+    grid-template-columns: 1fr;
+    gap: 0.08em;
   }
 
-  .cat-facts,
   .cat-gallery {
     grid-template-columns: 1fr;
   }

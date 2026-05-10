@@ -15,14 +15,14 @@ Open `http://localhost:5173`.
 Most homepage content is in separate JSON files; you do not need to edit `index.html`.
 
 - `data/profile.json`: name, portrait, intro paragraphs, and contact links
-- `data/projects.json`: project and experience entries
+- `data/experience.json`: compact internship and competition list
+- `data/projects.json`: project entries
 - `data/awards.json`: awards and honors
-- `data/cats.json`: Wawa's profile and recent photos
-- `data/cv.json`: CV tab, PDF path, and rendered CV page images
+- `data/cats.json`: Wawa's one-paragraph profile and gallery page size
 
 To add a project or award:
 
-1. Put the image in `assets/`, for example `assets/my-project.png`.
+1. Put the image in `assets/`, for example `assets/my-project.png` or `assets/my-demo.gif`.
 2. Open `data/projects.json` or `data/awards.json`.
 3. Copy one existing item inside `items`.
 4. Change:
@@ -31,21 +31,46 @@ To add a project or award:
    - `date`: short date or venue
    - `meta`: author, team, or organization line
    - `description`: one-sentence summary
-   - `image`: optional image path, such as `assets/my-project.png`
+   - `descriptionLinks`: optional inline links for specific words inside `description`
+   - `image`: optional image path, such as `assets/my-project.png` or `assets/my-demo.gif`
    - `imageAlt`: optional short image description
 
 If an item should not show an image, omit `image` and `imageAlt`.
 
-The visible tabs are generated from `data/projects.json`, `data/awards.json`, `data/cats.json`, and `data/cv.json`.
+To link specific words inside a project or award description, add `descriptionLinks` after `description`:
 
-The Cat tab is generated from `data/cats.json`. Add new photos to `assets/`, then add entries to the `photos` list.
+```json
+"description": "Worked with Professor Rong Xiong on robot manipulation.",
+"descriptionLinks": [
+  {
+    "text": "Professor Rong Xiong",
+    "url": "https://example.com"
+  }
+]
+```
 
-The CV tab displays rendered page images from `data/cv.json` and links to `assets/cv.pdf`. To update it, replace the PDF, regenerate the page images, and update `data/cv.json` if the page count changes.
+To link specific words inside the self-introduction, add `paragraphLinks` in `data/profile.json`:
+
+```json
+"paragraphLinks": [
+  {
+    "text": "Professor Rong Xiong",
+    "url": "https://example.com"
+  }
+]
+```
+
+The `text` value must exactly match the visible text in the paragraph or description.
+
+The visible tabs are generated from `data/experience.json`, `data/projects.json`, `data/awards.json`, and `data/cats.json`.
+
+The Cat tab intro is generated from `data/cats.json`. For Wawa's gallery, put supported image files (`.avif`, `.gif`, `.jpeg`, `.jpg`, `.png`, or `.webp`) in `assets/cats/`, then run:
 
 ```bash
-find assets -maxdepth 1 -name 'cv-page-*.png' -delete
-gs -q -dNOPAUSE -dBATCH -sDEVICE=pngalpha -r150 -sOutputFile=assets/cv-page-%d.png assets/cv.pdf
+node scripts/generate-cat-gallery.mjs
 ```
+
+This updates `data/cat-photos.json`. GitHub Actions runs the same command during deployment, so newly pushed files in `assets/cats/` are picked up automatically.
 
 ## Deployment
 
